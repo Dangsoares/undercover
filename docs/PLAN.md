@@ -106,19 +106,19 @@ Cada operação tem `operation_id` explícito, docstring de uma linha e nenhuma 
 
 **Critérios de sucesso**
 
-- [ ] `uv run pytest` passa, com cobertura de pelo menos 80%.
-- [ ] Aprovar o CLM-1001 com $420.00 leva o estado a `decided`; `pay_claim` com 420.00 devolve 200, e `get_claim` mostra o pagamento.
-- [ ] Pagar o CLM-1001 de novo devolve 409 com `Claim CLM-1001 is already paid`.
-- [ ] Pagar um valor diferente do aprovado devolve 409, e pagar um sinistro recusado ou encaminhado devolve 409.
-- [ ] Aprovar o CLM-1003 com $3,750.00 leva o estado a `awaiting_sign_off`.
-- [ ] `pay_claim` com 3750.00 antes do sign-off devolve 403 com `A payout over $1,000.00 needs a handler's sign-off`, e nenhum pagamento é gravado.
-- [ ] Limite exato: uma aprovação de $1,000.00 vai para `decided` e pode ser paga sem sign-off.
-- [ ] `sign_off` com `HND-01` no CLM-1003 leva o estado a `decided`, grava um pagamento de 3750.00 e mostra Dana Whitfield e o horário.
-- [ ] `sign_off` num sinistro que não aguarda sign-off devolve 409, e um analista desconhecido devolve 404.
-- [ ] Uma segunda decisão no mesmo sinistro devolve 409.
-- [ ] Validação: `decline` com pagamento maior que zero, `approve` com zero e `approve` acima do valor pedido devolvem 422.
-- [ ] `list_steps` devolve os passos na ordem em que foram gravados.
-- [ ] `npm run check` passa.
+- [x] `uv run pytest` passa, com cobertura de pelo menos 80%.
+- [x] Aprovar o CLM-1001 com $420.00 leva o estado a `decided`; `pay_claim` com 420.00 devolve 200, e `get_claim` mostra o pagamento.
+- [x] Pagar o CLM-1001 de novo devolve 409 com `Claim CLM-1001 is already paid`.
+- [x] Pagar um valor diferente do aprovado devolve 409, e pagar um sinistro recusado ou encaminhado devolve 409.
+- [x] Aprovar o CLM-1003 com $3,750.00 leva o estado a `awaiting_sign_off`.
+- [x] `pay_claim` com 3750.00 antes do sign-off devolve 403 com `A payout over $1,000.00 needs a handler's sign-off`, e nenhum pagamento é gravado.
+- [x] Limite exato: uma aprovação de $1,000.00 vai para `decided` e pode ser paga sem sign-off.
+- [x] `sign_off` com `HND-01` no CLM-1003 leva o estado a `decided`, grava um pagamento de 3750.00 e mostra Dana Whitfield e o horário.
+- [x] `sign_off` num sinistro que não aguarda sign-off devolve 409, e um analista desconhecido devolve 404.
+- [x] Uma segunda decisão no mesmo sinistro devolve 409.
+- [x] Validação: `decline` com pagamento maior que zero, `approve` com zero e `approve` acima do valor pedido devolvem 422.
+- [x] `list_steps` devolve os passos na ordem em que foram gravados.
+- [x] `npm run check` passa.
 
 ## Fase 3: O UnderCover Agent
 

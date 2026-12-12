@@ -1,11 +1,12 @@
 """The shapes the UnderCover API takes and returns."""
 
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 Status = Literal["waiting", "in_progress", "awaiting_sign_off", "decided"]
 Outcome = Literal["approve", "decline", "refer"]
+StepKind = Literal["status", "tool_call", "tool_result", "message", "error"]
 
 
 class Item(BaseModel):
@@ -136,3 +137,37 @@ class Text(BaseModel):
 
 class Message(BaseModel):
     message: str
+
+
+class DecisionIn(BaseModel):
+    decision: Outcome
+    payout: float = Field(ge=0)
+    reason: str = Field(min_length=1)
+    policy_section: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def payout_fits_decision(self) -> Self:
+        if self.decision == "approve" and self.payout == 0:
+            raise ValueError("An approval needs a payout above zero")
+        if self.decision != "approve" and self.payout != 0:
+            raise ValueError("Only an approval has a payout")
+        return self
+
+
+class PaymentIn(BaseModel):
+    amount: float = Field(gt=0)
+
+
+class SignOffIn(BaseModel):
+    handler_id: str
+
+
+class StepIn(BaseModel):
+    thread_id: str
+    kind: StepKind
+    text: str
+
+
+class Step(StepIn):
+    step_id: int
+    created_at: str
