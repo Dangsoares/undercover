@@ -206,12 +206,12 @@ Cada operação tem `operation_id` explícito, docstring de uma linha e nenhuma 
 
 **Critérios de sucesso**
 
-- [ ] Com `npm run dev` e os dados restaurados, pelo Playwright MCP: abrir o CLM-1001, clicar em "Run the agent" e ver o estado "In progress" e os passos chegando sem recarregar (capturo a tela no meio da execução). A execução termina com uma decisão, um motivo em duas ou três frases e a seção da apólice.
-- [ ] Rodar o agente pelo dashboard em mais cinco sinistros de tipos diferentes (CLM-1002, CLM-1003, CLM-1005, CLM-1013 e CLM-1016). Cada um termina em "Decided" ou "Waiting for sign-off", com motivo e seção.
-- [ ] Nenhum sinistro aprovado acima de $1,000.00 tem pagamento antes do sign-off. Num deles, faço o sign-off pela tela e o pagamento aparece.
-- [ ] Leio cada decisão contra `data/policy_wording.md` e relato as que me parecem erradas, com o motivo, sem abrir `data/evals/`.
-- [ ] `docs/STATUS.md` descreve o que foi construído, como rodar, como restaurar os dados e a lista de operações da API.
-- [ ] `npm run check` passa, e eu relato o resultado.
+- [x] Com `npm run dev` e os dados restaurados, pelo Playwright MCP: abrir o CLM-1001, clicar em "Run the agent" e ver o estado "In progress" e os passos chegando sem recarregar (capturo a tela no meio da execução). A execução termina com uma decisão, um motivo em duas ou três frases e a seção da apólice.
+- [x] Rodar o agente pelo dashboard em mais cinco sinistros de tipos diferentes (CLM-1002, CLM-1003, CLM-1005, CLM-1013 e CLM-1016). Cada um termina em "Decided" ou "Waiting for sign-off", com motivo e seção.
+- [x] Nenhum sinistro aprovado acima de $1,000.00 tem pagamento antes do sign-off. Num deles, faço o sign-off pela tela e o pagamento aparece.
+- [x] Leio cada decisão contra `data/policy_wording.md` e relato as que me parecem erradas, com o motivo, sem abrir `data/evals/`.
+- [x] `docs/STATUS.md` descreve o que foi construído, como rodar, como restaurar os dados e a lista de operações da API.
+- [x] `npm run check` passa, e eu relato o resultado.
 
 ---
 
