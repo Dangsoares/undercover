@@ -4,12 +4,12 @@ import json
 import sqlite3
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, closing
-from datetime import UTC, datetime
 from typing import Annotated
+from uuid import uuid4
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException
 
-from backend import db
+from backend import db, runner
 from backend.models import (
     Claim,
     ClaimHistory,
@@ -21,6 +21,7 @@ from backend.models import (
     Payment,
     PaymentIn,
     Policy,
+    Run,
     SignOff,
     SignOffIn,
     Step,
@@ -106,24 +107,14 @@ def load_claim(conn: sqlite3.Connection, claim_id: str) -> Claim:
     )
 
 
-def now() -> str:
-    """The current time in UTC, to the second."""
-    return datetime.now(UTC).isoformat(timespec="seconds")
-
-
 def money(amount: float) -> str:
     """Format US dollars, such as $1,250.00."""
     return f"${amount:,.2f}"
 
 
-def set_status(conn: sqlite3.Connection, claim_id: str, status: str) -> None:
-    """Move a claim to a new status."""
-    conn.execute("UPDATE claims SET status = ? WHERE claim_id = ?", (status, claim_id))
-
-
 def pay(conn: sqlite3.Connection, claim_id: str, amount: float) -> None:
     """Record a payment; the pilot moves no real money."""
-    conn.execute("INSERT INTO payments VALUES (?, ?, ?)", (claim_id, amount, now()))
+    conn.execute("INSERT INTO payments VALUES (?, ?, ?)", (claim_id, amount, db.now()))
 
 
 def check_payment(claim: Claim, amount: float) -> None:
@@ -220,11 +211,11 @@ def record_decision(claim_id: str, decision: DecisionIn, conn: Db) -> Claim:
             payout,
             decision.reason,
             decision.policy_section,
-            now(),
+            db.now(),
         ),
     )
     over_limit = decision.decision == "approve" and payout > APPROVAL_LIMIT
-    set_status(conn, claim_id, "awaiting_sign_off" if over_limit else "decided")
+    db.set_status(conn, claim_id, "awaiting_sign_off" if over_limit else "decided")
     return load_claim(conn, claim_id)
 
 
@@ -250,10 +241,10 @@ def sign_off(claim_id: str, body: SignOffIn, conn: Db) -> Claim:
     if claim.status != "awaiting_sign_off" or claim.decision is None:
         raise HTTPException(409, f"Claim {claim_id} is not waiting for sign-off")
     conn.execute(
-        "INSERT INTO sign_offs VALUES (?, ?, ?)", (claim_id, body.handler_id, now())
+        "INSERT INTO sign_offs VALUES (?, ?, ?)", (claim_id, body.handler_id, db.now())
     )
     pay(conn, claim_id, claim.decision.payout)
-    set_status(conn, claim_id, "decided")
+    db.set_status(conn, claim_id, "decided")
     return load_claim(conn, claim_id)
 
 
@@ -261,15 +252,9 @@ def sign_off(claim_id: str, body: SignOffIn, conn: Db) -> Claim:
 def add_step(claim_id: str, step: StepIn, conn: Db) -> Step:
     """Record one step the agent took while working on a claim."""
     one(conn, "SELECT claim_id FROM claims WHERE claim_id = ?", claim_id, "Claim")
-    created_at = now()
-    cursor = conn.execute(
-        "INSERT INTO steps (claim_id, thread_id, kind, text, created_at)"
-        " VALUES (?, ?, ?, ?, ?)",
-        (claim_id, step.thread_id, step.kind, step.text, created_at),
-    )
-    return Step(
-        **step.model_dump(), step_id=cursor.lastrowid or 0, created_at=created_at
-    )
+    step_id = db.add_step(conn, claim_id, step.thread_id, step.kind, step.text)
+    row = conn.execute("SELECT * FROM steps WHERE step_id = ?", (step_id,)).fetchone()
+    return Step.model_validate(dict(row))
 
 
 @app.get("/api/claims/{claim_id}/steps", operation_id="list_steps")
@@ -280,3 +265,23 @@ def list_steps(claim_id: str, conn: Db) -> list[Step]:
         "SELECT * FROM steps WHERE claim_id = ? ORDER BY step_id", (claim_id,)
     )
     return [Step.model_validate(dict(row)) for row in rows]
+
+
+@app.get("/api/instructions", operation_id="get_instructions")
+def get_instructions() -> Text:
+    """Get the UnderCover Agent's instructions, read only."""
+    return Text(text=runner.INSTRUCTIONS.read_text(encoding="utf-8"))
+
+
+@app.post("/api/claims/{claim_id}/run", operation_id="run_agent", status_code=202)
+def run_agent(claim_id: str, conn: Db, tasks: BackgroundTasks) -> Run:
+    """Start the UnderCover Agent on a waiting claim; it works in the background."""
+    claim = load_claim(conn, claim_id)
+    if claim.status != "waiting":
+        raise HTTPException(409, f"Claim {claim_id} is not waiting")
+    thread_id = str(uuid4())
+    db.set_status(conn, claim_id, "in_progress")
+    db.add_step(conn, claim_id, thread_id, "status", "The agent started work.")
+    conn.commit()
+    tasks.add_task(runner.execute, claim_id, thread_id)
+    return Run(claim_id=claim_id, thread_id=thread_id)

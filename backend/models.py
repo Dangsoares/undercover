@@ -171,3 +171,8 @@ class StepIn(BaseModel):
 class Step(StepIn):
     step_id: int
     created_at: str
+
+
+class Run(BaseModel):
+    claim_id: str
+    thread_id: str

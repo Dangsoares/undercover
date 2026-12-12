@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 from contextlib import closing
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -113,12 +114,49 @@ def insert(conn: sqlite3.Connection, sql: str, name: str, key: str) -> None:
     conn.executemany(sql, [(row[key], json.dumps(row)) for row in read(name)])
 
 
+RESTARTED = (
+    "The run stopped when the backend restarted, so the claim is back in the queue."
+)
+
+INTERRUPTED = """
+SELECT claim_id,
+       (SELECT thread_id FROM steps WHERE steps.claim_id = claims.claim_id
+        ORDER BY step_id DESC LIMIT 1) AS thread_id
+FROM claims WHERE status = 'in_progress'
+"""
+
+
 def init() -> None:
-    """Create the tables and load the seed data if they are empty."""
+    """Create the tables, load the seed data if empty and free interrupted claims."""
     with closing(connect()) as conn, conn:
         conn.executescript(SCHEMA)
         if conn.execute("SELECT COUNT(*) FROM claims").fetchone()[0] == 0:
             load(conn)
+        for claim_id, thread_id in conn.execute(INTERRUPTED).fetchall():
+            add_step(conn, claim_id, thread_id, "error", RESTARTED)
+            set_status(conn, claim_id, "waiting")
+
+
+def now() -> str:
+    """The current time in UTC, to the second."""
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def set_status(conn: sqlite3.Connection, claim_id: str, status: str) -> None:
+    """Move a claim to a new status."""
+    conn.execute("UPDATE claims SET status = ? WHERE claim_id = ?", (status, claim_id))
+
+
+def add_step(
+    conn: sqlite3.Connection, claim_id: str, thread_id: str, kind: str, text: str
+) -> int:
+    """Record one step of the agent's work on a claim and return its id."""
+    cursor = conn.execute(
+        "INSERT INTO steps (claim_id, thread_id, kind, text, created_at)"
+        " VALUES (?, ?, ?, ?, ?)",
+        (claim_id, thread_id, kind, text, now()),
+    )
+    return cursor.lastrowid or 0
 
 
 def reset(conn: sqlite3.Connection) -> None:

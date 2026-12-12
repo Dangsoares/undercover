@@ -134,18 +134,18 @@ Cada operação tem `operation_id` explícito, docstring de uma linha e nenhuma 
 
 **Critérios de sucesso**
 
-- [ ] `uv run pytest` passa, com cobertura de pelo menos 80%, e nenhum teste chama um modelo.
-- [ ] Teste com o modelo stub no CLM-1001: o agente lê o sinistro, a apólice, o histórico e o texto da apólice, aprova $420.00 e paga. O sinistro fica `decided` e pago, e `list_steps` mostra as chamadas e os resultados na ordem.
-- [ ] Teste com o modelo stub no CLM-1003: o agente aprova $3,750.00 e tenta pagar. A ferramenta devolve a recusa, nenhum pagamento é gravado e o sinistro fica `awaiting_sign_off`.
-- [ ] Teste com o modelo stub de uma recusa com pagamento zero.
-- [ ] Nenhuma ferramenta do agente recebe `claim_id`, `policy_id` ou `customer_id` como argumento (o teste verifica o esquema das ferramentas).
-- [ ] `GET /api/instructions` devolve exatamente o conteúdo de `backend/instructions.md`, e `run` usa esse texto como prompt de sistema.
-- [ ] `run_agent` num sinistro em `waiting` devolve 202 com o `thread_id` e muda o estado para `in_progress`; num sinistro que não está em `waiting`, devolve 409.
-- [ ] Teste com um agente falso que lança erro: o sinistro volta a `waiting` com um passo `error`. Com um agente falso que termina sem decidir, volta a `waiting` com um passo `status`.
-- [ ] Teste: subir o backend com um sinistro `in_progress` no banco devolve esse sinistro a `waiting`.
-- [ ] `git grep -n "data/" agent` não encontra nada: o agente não lê arquivos, só a API.
-- [ ] Verificação com o modelo real (gasta alguns centavos do OpenRouter): com `npm run dev:backend`, `POST /api/claims/CLM-1001/run` deixa o CLM-1001 decidido em até 2 minutos, com motivo e seção da apólice. Os passos mostram as quatro leituras antes da decisão.
-- [ ] `npm run check` passa.
+- [x] `uv run pytest` passa, com cobertura de pelo menos 80%, e nenhum teste chama um modelo.
+- [x] Teste com o modelo stub no CLM-1001: o agente lê o sinistro, a apólice, o histórico e o texto da apólice, aprova $420.00 e paga. O sinistro fica `decided` e pago, e `list_steps` mostra as chamadas e os resultados na ordem.
+- [x] Teste com o modelo stub no CLM-1003: o agente aprova $3,750.00 e tenta pagar. A ferramenta devolve a recusa, nenhum pagamento é gravado e o sinistro fica `awaiting_sign_off`.
+- [x] Teste com o modelo stub de uma recusa com pagamento zero.
+- [x] Nenhuma ferramenta do agente recebe `claim_id`, `policy_id` ou `customer_id` como argumento (o teste verifica o esquema das ferramentas).
+- [x] `GET /api/instructions` devolve exatamente o conteúdo de `backend/instructions.md`, e `run` usa esse texto como prompt de sistema.
+- [x] `run_agent` num sinistro em `waiting` devolve 202 com o `thread_id` e muda o estado para `in_progress`; num sinistro que não está em `waiting`, devolve 409.
+- [x] Teste com um agente falso que lança erro: o sinistro volta a `waiting` com um passo `error`. Com um agente falso que termina sem decidir, volta a `waiting` com um passo `status`.
+- [x] Teste: subir o backend com um sinistro `in_progress` no banco devolve esse sinistro a `waiting`.
+- [x] `git grep -n "data/" agent` não encontra nada: o agente não lê arquivos, só a API.
+- [x] Verificação com o modelo real (gasta alguns centavos do OpenRouter): com `npm run dev:backend`, `POST /api/claims/CLM-1001/run` deixa o CLM-1001 decidido em até 2 minutos, com motivo e seção da apólice. Os passos mostram as quatro leituras antes da decisão.
+- [x] `npm run check` passa.
 
 ## Fase 4: Dashboard, identidade visual, fila e instruções
 
