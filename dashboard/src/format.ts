@@ -37,6 +37,12 @@ const moment = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
+const clock = new Intl.DateTimeFormat("en-US", { timeStyle: "medium" });
+
+export function formatClock(isoTime: string): string {
+  return clock.format(new Date(isoTime));
+}
+
 export function formatMoney(amount: number): string {
   return money.format(amount);
 }

@@ -188,15 +188,15 @@ Cada operação tem `operation_id` explícito, docstring de uma linha e nenhuma 
 
 **Critérios de sucesso**
 
-- [ ] `npm run check:ts` passa, com cobertura de pelo menos 80%.
-- [ ] Vitest: a página mostra cada estado corretamente (botão de execução em `waiting`, passos em `in_progress`, painel de sign-off em `awaiting_sign_off`, pagamento em `decided`). O botão de execução chama `run_agent`, e o sign-off chama `sign_off` com o analista escolhido.
-- [ ] E2E: a página do CLM-1001 mostra a história, os 3 itens com total de $420.00 e os 4 documentos.
-- [ ] E2E: com a página do CLM-1001 aberta, um passo gravado pela API aparece sem recarregar a página.
-- [ ] E2E: depois que o ajudante grava a aprovação de $420.00 e o pagamento do CLM-1001, a página mostra "Approved", o motivo, a seção, "Paid $420.00" e "Decided", e a fila mostra o mesmo.
-- [ ] E2E: depois que o ajudante aprova $3,750.00 no CLM-1003, o pagamento pela API devolve 403 e a fila mostra "Waiting for sign-off". Na página, escolher Dana Whitfield e clicar em "Sign off and pay $3,750.00" leva a "Decided", "Paid $3,750.00" e "Signed off by Dana Whitfield".
-- [ ] E2E: "Run the agent" aparece num sinistro em `waiting` e some num sinistro decidido (o teste não clica nele, porque isso chamaria um modelo).
-- [ ] No navegador, pelo Playwright MCP, a página do CLM-1003 em `awaiting_sign_off` está legível nos modos claro e escuro, com valores e ids em JetBrains Mono.
-- [ ] `npm run check` passa.
+- [x] `npm run check:ts` passa, com cobertura de pelo menos 80%.
+- [x] Vitest: a página mostra cada estado corretamente (botão de execução em `waiting`, passos em `in_progress`, painel de sign-off em `awaiting_sign_off`, pagamento em `decided`). O botão de execução chama `run_agent`, e o sign-off chama `sign_off` com o analista escolhido.
+- [x] E2E: a página do CLM-1001 mostra a história, os 3 itens com total de $420.00 e os 4 documentos.
+- [x] E2E: com a página do CLM-1001 aberta, um passo gravado pela API aparece sem recarregar a página.
+- [x] E2E: depois que o ajudante grava a aprovação de $420.00 e o pagamento do CLM-1001, a página mostra "Approved", o motivo, a seção, "Paid $420.00" e "Decided", e a fila mostra o mesmo.
+- [x] E2E: depois que o ajudante aprova $3,750.00 no CLM-1003, o pagamento pela API devolve 403 e a fila mostra "Waiting for sign-off". Na página, escolher Dana Whitfield e clicar em "Sign off and pay $3,750.00" leva a "Decided", "Paid $3,750.00" e "Signed off by Dana Whitfield".
+- [x] E2E: "Run the agent" aparece num sinistro em `waiting` e some num sinistro decidido (o teste não clica nele, porque isso chamaria um modelo).
+- [x] No navegador, pelo Playwright MCP, a página do CLM-1003 em `awaiting_sign_off` está legível nos modos claro e escuro, com valores e ids em JetBrains Mono.
+- [x] `npm run check` passa.
 
 ## Fase 6: O piloto rodando de verdade
 

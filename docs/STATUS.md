@@ -1,6 +1,6 @@
 # Status
 
-The claims pilot, built phase by phase from `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
+The claims pilot, built phase by phase from `docs/PLAN.md`. Phases 1 to 5 of 6 are done.
 
 ## Built so far
 
@@ -16,8 +16,8 @@ The claims pilot, built phase by phase from `docs/PLAN.md`. Phases 1 to 4 of 6 a
 - `dashboard/`: React, Vite and TypeScript in the look of `docs/BRAND.md`, with light and dark mode. Pages use hash routes and refresh every 2 seconds.
   - Queue (`#/`): a count for each status and every claim with its customer, type, date, amount, status and decision.
   - Instructions (`#/instructions`): the agent's instructions, read only.
-  - The claim page (`#/claims/CLM-1001`) is still a placeholder.
-- `e2e/`: Playwright tests of the queue and the instructions. They start their own backend on port 8001, with the database `e2e/undercover-e2e.db`, and their own dashboard on port 5174. Each test restores the seed data first, so `npm run e2e` never touches the data that `npm run dev` uses.
+  - Claim (`#/claims/CLM-1001`): the claim in full (story, items, documents), the policy, the customer's claim history, the agent's decision with its reason, policy section and payment, and the agent's activity step by step as it works. A waiting claim has a "Run the agent" button. A claim waiting for sign-off has a panel where a handler picks their name and signs off, which pays the claim.
+- `e2e/`: Playwright tests of the queue, the claim page, the sign-off and the instructions. `e2e/agent.ts` plays the agent's part through the API, so no test calls a model. They start their own backend on port 8001, with the database `e2e/undercover-e2e.db`, and their own dashboard on port 5174. Each test restores the seed data first, so `npm run e2e` never touches the data that `npm run dev` uses.
 
 ## Run
 

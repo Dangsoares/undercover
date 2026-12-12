@@ -280,6 +280,197 @@ th.amount {
   color: var(--muted);
 }
 
+/* The claim */
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.claim-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 4px;
+}
+
+.claim-head h1 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.claim-head .run {
+  margin-left: auto;
+}
+
+.claim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+
+h3 {
+  margin: 24px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.story {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+tfoot td {
+  font-weight: 600;
+}
+
+.documents,
+.history,
+.activity {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.documents li {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--hover);
+}
+
+.documents p {
+  margin: 6px 0 0;
+}
+
+.outcome {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.section-ref {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+select {
+  padding: 9px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.sign-off {
+  background: color-mix(in srgb, var(--coral) var(--tint), var(--panel));
+}
+
+.sign-off form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sign-off label {
+  font-weight: 500;
+}
+
+.error {
+  color: var(--raspberry-ink);
+  font-weight: 500;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.step pre {
+  max-height: 240px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--hover);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.agent-says {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-style: italic;
+}
+
+summary {
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .claim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 760px) {
   .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -1,3 +1,4 @@
+import { ClaimPage } from "./pages/ClaimPage";
 import { InstructionsPage } from "./pages/InstructionsPage";
 import { QueuePage } from "./pages/QueuePage";
 import { type Route, links, useRoute } from "./router";
@@ -5,7 +6,7 @@ import { type Route, links, useRoute } from "./router";
 function Page({ route }: Readonly<{ route: Route }>) {
   switch (route.page) {
     case "claim":
-      return <h1 className="mono">{route.claimId}</h1>;
+      return <ClaimPage key={route.claimId} claimId={route.claimId} />;
     case "instructions":
       return <InstructionsPage />;
     case "queue":
