@@ -163,13 +163,13 @@ Cada operação tem `operation_id` explícito, docstring de uma linha e nenhuma 
 
 **Critérios de sucesso**
 
-- [ ] `npm run check:ts` passa (ESLint, Prettier, tsc em modo strict sem `any` e vitest com cobertura de pelo menos 80%).
-- [ ] Vitest: a fila mostra as linhas, os blocos de contagem e o rótulo e a cor certos para cada um dos quatro estados; `formatMoney(1250)` devolve `$1,250.00`; a página de instruções mostra o texto; as rotas resolvem `#/`, `#/claims/CLM-1001` e `#/instructions`.
-- [ ] E2E: a fila mostra 25 sinistros e "Waiting" com 25; o link CLM-1001 leva a `#/claims/CLM-1001`.
-- [ ] E2E: a página de instruções mostra o texto de `backend/instructions.md` e não tem campo editável nem botão de salvar.
-- [ ] Com `npm run dev` rodando e uma decisão gravada no CLM-1001 do banco de desenvolvimento, `npm run e2e` passa e a decisão continua lá.
-- [ ] No navegador, pelo Playwright MCP, a fila aparece nas fontes e cores da marca nos modos claro e escuro: fundo `#F0F4F5` com painéis brancos, fundo `#04232E` com painéis pretos, sem bordas em um só lado e sem linha no topo da página.
-- [ ] `npm run check` passa.
+- [x] `npm run check:ts` passa (ESLint, Prettier, tsc em modo strict sem `any` e vitest com cobertura de pelo menos 80%).
+- [x] Vitest: a fila mostra as linhas, os blocos de contagem e o rótulo e a cor certos para cada um dos quatro estados; `formatMoney(1250)` devolve `$1,250.00`; a página de instruções mostra o texto; as rotas resolvem `#/`, `#/claims/CLM-1001` e `#/instructions`.
+- [x] E2E: a fila mostra 25 sinistros e "Waiting" com 25; o link CLM-1001 leva a `#/claims/CLM-1001`.
+- [x] E2E: a página de instruções mostra o texto de `backend/instructions.md` e não tem campo editável nem botão de salvar.
+- [x] Com `npm run dev` rodando e uma decisão gravada no CLM-1001 do banco de desenvolvimento, `npm run e2e` passa e a decisão continua lá.
+- [x] No navegador, pelo Playwright MCP, a fila aparece nas fontes e cores da marca nos modos claro e escuro: fundo `#F0F4F5` com painéis brancos, fundo `#04232E` com painéis pretos, sem bordas em um só lado e sem linha no topo da página.
+- [x] `npm run check` passa.
 
 ## Fase 5: Dashboard, a página do sinistro
 

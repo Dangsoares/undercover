@@ -1,6 +1,6 @@
 # Status
 
-The claims pilot, built phase by phase from `docs/PLAN.md`. Phases 1 to 3 of 6 are done.
+The claims pilot, built phase by phase from `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
 
 ## Built so far
 
@@ -13,8 +13,11 @@ The claims pilot, built phase by phase from `docs/PLAN.md`. Phases 1 to 3 of 6 a
   - `reset_data` (`POST /api/reset`) restores the seed data.
   - A contract test checks that every operation has an `operation_id`, a one-line docstring and no optional inputs.
 - `agent/`: the UnderCover Agent, `run(claim_id, thread_id)`, built with LangChain's `create_agent` on OpenRouter (`openai/gpt-6-luna` with low reasoning effort, or `MODEL_NAME`). It reads its instructions from the backend, and its six tools are bound to the one claim it works on: `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `record_decision` and `pay_claim`. It records every step with the backend. A refusal from the backend goes back to the model as text.
-- `dashboard/`: still one page that shows whether the backend is up.
-- `e2e/`: one test of that page.
+- `dashboard/`: React, Vite and TypeScript in the look of `docs/BRAND.md`, with light and dark mode. Pages use hash routes and refresh every 2 seconds.
+  - Queue (`#/`): a count for each status and every claim with its customer, type, date, amount, status and decision.
+  - Instructions (`#/instructions`): the agent's instructions, read only.
+  - The claim page (`#/claims/CLM-1001`) is still a placeholder.
+- `e2e/`: Playwright tests of the queue and the instructions. They start their own backend on port 8001, with the database `e2e/undercover-e2e.db`, and their own dashboard on port 5174. Each test restores the seed data first, so `npm run e2e` never touches the data that `npm run dev` uses.
 
 ## Run
 
