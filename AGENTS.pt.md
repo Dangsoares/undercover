@@ -32,6 +32,8 @@ O aluno também está aqui para aprender. Escreva planos que ele possa revisar: 
 
 Cada dia de build tem um brief em `labs/`, que o aluno copia para `docs/` no início do dia; se o aluno pedir, copie para ele. A build tem dois passos, com a revisão do aluno no meio. Primeiro um pedido como "Por favor planeje <o trabalho> em docs/<NAME>.md", que escreve o plano em `docs/PLAN_<NAME>.md`, depois "Por favor implemente o plano para <o trabalho>". A primeira build, o piloto, parte de `docs/SPEC.md`: "Por favor planeje o piloto" escreve `docs/PLAN.md`, depois "Por favor implemente o plano do piloto".
 
+O agente do piloto roda pela linha de comando, como mostram as aulas: `uv run -m agent` processa cada sinistro em espera na ordem da fila, e `uv run -m agent CLM-1001` processa um sinistro. Os dois comandos vão em `docs/STATUS.md` com os demais.
+
 | Dia | Brief em `labs/` | Copiado para | O que a build adiciona |
 |---|---|---|---|
 | Semana 1 Dia 3 | nenhum | `docs/SPEC.md` é o brief | O piloto: backend, dashboard e um primeiro agente |
