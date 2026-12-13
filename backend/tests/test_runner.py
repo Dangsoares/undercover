@@ -38,7 +38,10 @@ def test_run_agent_works_the_claim_in_the_background(client, monkeypatch):
     assert response.json() == {"claim_id": "CLM-1001", "thread_id": thread_id}
     assert seen == [("CLM-1001", thread_id, "in_progress")]
     assert status_of("CLM-1001") == "decided"
-    assert steps_of(client, "CLM-1001") == [("status", "The agent started work.")]
+    assert steps_of(client, "CLM-1001") == [
+        ("status", "The agent started work."),
+        ("status", "The agent finished."),
+    ]
 
 
 def test_run_agent_needs_a_waiting_claim(client):

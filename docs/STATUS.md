@@ -6,9 +6,9 @@ The claims pilot from `docs/SPEC.md` is built, in the six phases of `docs/PLAN.m
 
 - `backend/`: FastAPI on SQLite. On first start it creates `backend/undercover.db`, or the file named in `UNDERCOVER_DB`, and loads the claims, policies, customers, plans and handlers from `data/`. It never reads `data/evals/`, `data/security/` or the claims manual.
   - The rules live here. A claim gets one decision. An approval over the $1,000.00 limit in `data/company.json` waits for a handler's sign-off, and `pay_claim` refuses it with 403 until then, whoever asks. `sign_off` records the handler and pays. A payment must match the approved payout and is made once. No real money moves.
-  - `run_agent` starts the agent on a waiting claim in the background. If the run fails or ends without a decision, the claim goes back to waiting with a step that says why. On start, the backend frees any claim that a restart left in progress.
+  - `run_agent` starts the agent on a waiting claim in the background. Every run ends with a status step: "The agent finished.", or, if the run failed or ended without a decision, a step that says the claim is back in the queue. On start, the backend frees any claim that a restart left in progress.
   - A contract test checks that every operation has an `operation_id`, a one-line docstring and no optional inputs.
-- `agent/`: the UnderCover Agent, `run(claim_id, thread_id)`, built with LangChain's `create_agent` on OpenRouter (`openai/gpt-6-luna` with low reasoning effort, or `MODEL_NAME`). It reads its instructions from the backend (`backend/instructions.md`). Its six tools are bound to the one claim it works on: `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `record_decision` and `pay_claim`. It records every step with the backend, and a refusal from the backend goes back to the model as text.
+- `agent/`: the UnderCover Agent, `run(claim_id, thread_id)`, with a command line in `agent/__main__.py`, built with LangChain's `create_agent` on OpenRouter (`openai/gpt-6-luna` with low reasoning effort, or `MODEL_NAME`). It reads its instructions from the backend (`backend/instructions.md`). Its six tools are bound to the one claim it works on: `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `record_decision` and `pay_claim`. It records every step with the backend, and a refusal from the backend goes back to the model as text.
 - `dashboard/`: React, Vite and TypeScript in the look of `docs/BRAND.md`, with light and dark mode. Pages use hash routes and refresh every 2 seconds.
   - Queue (`#/`): a count for each status and every claim with its customer, type, date, amount, status and decision.
   - Claim (`#/claims/CLM-1001`): the claim in full, the policy, the customer's claim history, the agent's decision with its reason, policy section and payment, and the agent's activity step by step as it works. A waiting claim has a "Run the agent" button. A claim waiting for sign-off has a panel where a handler picks their name and signs off, which pays the claim.
@@ -18,7 +18,12 @@ The claims pilot from `docs/SPEC.md` is built, in the six phases of `docs/PLAN.m
 ## Run
 
 - `npm run dev` starts the backend on port 8000 and the dashboard at http://localhost:5173.
-- Open a claim and press "Run the agent". Each run calls the model in `MODEL_NAME`, or GPT-6 Luna, with `OPENROUTER_API_KEY` from `.env`.
+- Run the agent from the command line, with the backend running:
+  - `uv run -m agent` works every waiting claim, one at a time in queue order.
+  - `uv run -m agent CLM-1001` works one claim.
+  - Both start each claim through `run_agent`, the same path as the dashboard, and print its steps as they arrive.
+- Or open a claim in the dashboard and press "Run the agent".
+- Each run calls the model in `MODEL_NAME`, or GPT-6 Luna, with `OPENROUTER_API_KEY` from `.env`. The agent runs inside the backend, so restart the backend after changing `MODEL_NAME`.
 - To start the queue again, run `reset_data` at http://localhost:8000/docs, or delete `backend/undercover.db` and restart.
 - `npm run check` runs every check.
 

@@ -121,7 +121,7 @@ def model() -> ChatOpenAI:
 
 def describe(call: ToolCall) -> str:
     """Show a tool call as its name, then its arguments if it has any."""
-    args = json.dumps(call["args"]) if call["args"] else ""
+    args = json.dumps(call["args"], ensure_ascii=False) if call["args"] else ""
     return f"{call['name']}\n{args}".strip()
 
 
