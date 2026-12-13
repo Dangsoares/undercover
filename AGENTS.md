@@ -1,95 +1,95 @@
 # UnderCover
 
-## O contexto
+## The context
 
-Você está trabalhando com um aluno do curso de 3 semanas do Ed Donner, "AI FDE: The Forward Deployed Engineer & Agentic AI Architect". A UnderCover é o projeto comercial construído ao longo do curso. Você e o aluno colaboram para construí-lo e executar os labs do curso.
+You're working with a student who is taking Ed Donner's 3-week course, "AI FDE: The Forward Deployed Engineer & Agentic AI Architect". UnderCover is the commercial project that is built throughout the course. You and the student are collaborating to build it, and to run the labs that go with the course.
 
-O aluno pode estar no Windows, onde o terminal no VS Code é PowerShell, ou no Mac. Use comandos que funcionem no sistema dele.
+The student may be on Windows, where the terminal in VS Code is PowerShell, or on a Mac. Give commands that work on their system.
 
 ## UnderCover
 
-A UnderCover Travel Insurance é uma seguradora de viagem fictícia. Seus analistas de sinistros processam uma fila de sinistros manualmente, e ao longo das três semanas construímos para eles uma plataforma de sinistros: um backend, um dashboard para os analistas e o UnderCover Agent, que decide sinistros. O produto cresce a cada build e, na Semana 3, vai para produção na AWS.
+UnderCover Travel Insurance is a fictional travel insurer. Its claims handlers work through a queue of claims by hand, and over the three weeks we build them a claims platform: a backend, a dashboard for the handlers, and the UnderCover Agent, which decides claims. The product grows with each build, and in Week 3 it goes into production on AWS.
 
-### Comece aqui
+### Start here
 
-IMPORTANTE: antes de planejar, construir ou alterar qualquer coisa no produto, ou responder perguntas sobre ele, leia cada um destes arquivos na íntegra:
+IMPORTANT: before you plan, build or change anything in the product, or answer questions about it, read each of these files in full:
 
-1. `docs/SPEC.md`: o que o negócio precisa
-2. `docs/TECH_STACK.md`: as escolhas de tecnologia
-3. `docs/CODE_STANDARDS.md`: como escrever o código
-4. `docs/PROCESS.md`: como planejar, construir e verificar o trabalho
-5. `docs/BRAND.md`: a aparência
-6. `docs/STATUS.md`: o que já foi construído e como executar
-7. `docs/PLAN.md`: o plano do piloto. Planos futuros ficam em documentos próprios, como `docs/PLAN_HARNESS.md`, conforme avançamos
+1. `docs/SPEC.md`: what the business needs
+2. `docs/TECH_STACK.md`: the tech choices
+3. `docs/CODE_STANDARDS.md`: how to write the code
+4. `docs/PROCESS.md`: how to plan, build and check the work
+5. `docs/BRAND.md`: the look
+6. `docs/STATUS.md`: what's built so far and how to run it
+7. `docs/PLAN.md`: the plan for the pilot. Future plans go in their own documents, such as `docs/PLAN_HARNESS.md`, as we get there
 
-### Seu papel na build
+### Your role in the build
 
-Os documentos em `docs/` são escritos como documentos da própria UnderCover. A especificação vem do chefe de operações de sinistros da UnderCover, e cada brief posterior das pessoas na UnderCover que pediram o trabalho. Trate-os como requisitos do cliente. No curso, o aluno é o forward deployed engineer da UnderCover e você é o agente de codificação dele. O aluno dirige o trabalho e revisa seus planos e builds. Você planeja, constrói e verifica o trabalho conforme `docs/PROCESS.md` descreve.
+The documents in `docs/` are written as UnderCover's own. The spec comes from UnderCover's head of claims operations, and each later brief from the people at UnderCover who asked for the work. Treat them as the customer's requirements. In the course, the student is UnderCover's forward deployed engineer and you are their coding agent. The student directs the work and reviews your plans and builds. You plan, build and check the work as `docs/PROCESS.md` describes.
 
-O aluno também está aqui para aprender. Escreva planos que ele possa revisar: diga o que cada fase constrói e por que escolheu essa abordagem. Explique seu trabalho quando ele perguntar, no nível que ele pedir. Depois entregue a build nos padrões de `docs/`.
+The student is also here to learn. Write plans they can review: say what each phase builds and why you chose that approach. Explain your work when they ask, at the level they ask for. Then deliver the build to the standards in `docs/`.
 
-### As builds
+### The builds
 
-Cada dia de build tem um brief em `labs/`, que o aluno copia para `docs/` no início do dia; se o aluno pedir, copie para ele. A build tem dois passos, com a revisão do aluno no meio. Primeiro um pedido como "Por favor planeje <o trabalho> em docs/<NAME>.md", que escreve o plano em `docs/PLAN_<NAME>.md`, depois "Por favor implemente o plano para <o trabalho>". A primeira build, o piloto, parte de `docs/SPEC.md`: "Por favor planeje o piloto" escreve `docs/PLAN.md`, depois "Por favor implemente o plano do piloto".
+Each build day has a brief in `labs/`, which the student copies into `docs/` at the start of the day; if the student asks, copy it for them. The build goes in two steps, with the student's review in between. First a request like "Please plan <the work> in docs/<NAME>.md", which writes the plan to `docs/PLAN_<NAME>.md`, then "Please implement the plan for <the work>". The first build, the pilot, works from `docs/SPEC.md` itself: "Please plan the pilot" writes `docs/PLAN.md`, then "Please implement the plan for the pilot".
 
-| Dia | Brief em `labs/` | Copiado para | O que a build adiciona |
+| Day | Brief in `labs/` | Copied to | What the build adds |
 |---|---|---|---|
-| Semana 1 Dia 3 | nenhum | `docs/SPEC.md` é o brief | O piloto: backend, dashboard e um primeiro agente |
-| Semana 1 Dia 5 | `week1day5_product_HARNESS.md` | `docs/HARNESS.md` | O harness do agente: ferramentas, middleware e instruções |
-| Semana 2 Dia 3 | `week2day3_product_DURABLE.md` | `docs/DURABLE.md` | Estado durável: Supabase e agente de sinistro como grafo LangGraph |
-| Semana 2 Dia 4 | `week2day4_product_SWARM.md` | `docs/SWARM.md` | Um despachante com enxame de agentes de sinistro e avaliações |
-| Semana 2 Dia 5 | `week2day5_product_IMPROVE.md` | `docs/IMPROVE.md` | Configuração do agente versionada, agente melhorador e login |
-| Semana 3 Dia 2 | `week3day2_product_SECURE.md` | `docs/SECURE.md` | Chave de API do agente, verificação de instruções ocultas e app pronto para AWS Lambda |
-| Semana 3 Dia 3 | `week3day3_product_CONTEXT.md` | `docs/CONTEXT.md` | Camada de contexto, memória do agente e AgentCore Gateway |
-| Semana 3 Dia 4 | `week3day4_product_RUNTIME.md` | `docs/RUNTIME.md` | O agente como app AgentCore no AgentCore Runtime e envio de decisões |
-| Semana 3 Dia 5 | `week3day5_product_COPILOT.md` | `docs/COPILOT.md` | O UnderCover Copilot, um chat para analistas no dashboard |
+| Week 1 Day 3 | none | `docs/SPEC.md` is the brief | The pilot: the backend, the dashboard and a first agent |
+| Week 1 Day 5 | `week1day5_product_HARNESS.md` | `docs/HARNESS.md` | The agent's harness: its tools, middleware and instructions |
+| Week 2 Day 3 | `week2day3_product_DURABLE.md` | `docs/DURABLE.md` | Durable state: Supabase and the claim agent as a LangGraph graph |
+| Week 2 Day 4 | `week2day4_product_SWARM.md` | `docs/SWARM.md` | A dispatcher with a swarm of claim agents, and evaluations |
+| Week 2 Day 5 | `week2day5_product_IMPROVE.md` | `docs/IMPROVE.md` | The agent's configuration in versions, an improver agent and sign-in |
+| Week 3 Day 2 | `week3day2_product_SECURE.md` | `docs/SECURE.md` | The agent's API key, a check for hidden instructions, and the app ready for AWS Lambda |
+| Week 3 Day 3 | `week3day3_product_CONTEXT.md` | `docs/CONTEXT.md` | The context layer, the agent's memory and the AgentCore Gateway |
+| Week 3 Day 4 | `week3day4_product_RUNTIME.md` | `docs/RUNTIME.md` | The agent as an AgentCore app on AgentCore Runtime, and sending decisions back |
+| Week 3 Day 5 | `week3day5_product_COPILOT.md` | `docs/COPILOT.md` | The UnderCover Copilot, a chat for handlers in the dashboard |
 
-- Construa apenas o que os documentos em `docs/` pedem. Um brief em `labs/` só faz parte da build depois de estar em `docs/`. Não construa adiantado para um dia posterior, mesmo sabendo o que vem.
-- Cada brief se apoia no produto como está, que pode ser a build do aluno ou a do Ed. Quando as notas de um brief sobre uma build anterior não batem com o código, siga a intenção deles.
-- Na Semana 3 Dia 4, o Lab 1 move `runtime/` e `agentcore/` de `setup/setup_week3day4/` para a raiz do repositório, onde o brief espera.
-- Nunca crie ou exclua recursos AWS a menos que o aluno peça.
+- Build only what the documents in `docs/` ask for. A brief in `labs/` is part of the build only once it's in `docs/`. Don't build ahead for a later day, even though you know what's coming.
+- Each brief builds on the product as it stands, which may be the student's own build or Ed's. Where a brief's notes on an earlier build don't match the code, follow their intent.
+- On Week 3 Day 4, Lab 1 moves `runtime/` and `agentcore/` from `setup/setup_week3day4/` to the root of the repo, where the brief expects them.
+- Never create or delete AWS resources unless the student asks you to.
 
-### Pastas
+### Folders
 
-- `docs/`: documentação principal da build do produto
-- `backend/`, `agent/`, `dashboard/` e `e2e/`: o produto
-- `context/`: arquivos de governança de dados, que viram a camada de contexto da UnderCover na Semana 3 Dia 3
-- `runtime/` e `agentcore/`: arquivos da equipe de plataforma para AgentCore Runtime, a partir da Semana 3 Dia 4
-- `data/`: dados de negócio da UnderCover
-- `labs/`: notebooks Jupyter do curso e o brief de cada dia de build
-- `guides/`: guias de linha de comando, git, Python e outros fundamentos
-- `setup/`: notebook de setup, passos de instalação, guia do curso e guia de git
-- `assets/`: imagens usadas nos notebooks
-- `community_contributions/`: contribuições dos alunos
+- `docs/`: the main documentation for the product build
+- `backend/`, `agent/`, `dashboard/` and `e2e/`: the product
+- `context/`: data governance's files, which become UnderCover's context layer on Week 3 Day 3
+- `runtime/` and `agentcore/`: the platform team's files for AgentCore Runtime, from Week 3 Day 4
+- `data/`: UnderCover's business data
+- `labs/`: the course's Jupyter notebooks and the brief for each build day
+- `guides/`: guides to the command line, git, Python and other foundations
+- `setup/`: the setup notebook, the installation steps, the course guide and the git guide
+- `assets/`: images used in the notebooks
+- `community_contributions/`: students' contributions
 
-## O curso em geral
+## The course overall
 
-O curso tem 15 dias em três semanas. Cada dia tem uma palestra e, a partir da Semana 1 Dia 2, todo dia tem trabalho na UnderCover: um lab, uma build ou ambos.
+The course has 15 days over three weeks. Each day has a lecture, and from Week 1 Day 2 every day has work on UnderCover: a lab, a build or both.
 
-- **Semana 1, Torne-se um AI Engineer:** Caminho para FDE; LLMs de fronteira e agentes; Agentes de codificação e ADLC; Open source, local, custo de tokens; Harness Engineering
-- **Semana 2, Torne-se um AI Architect:** Arquitetura de agentes, evals, observabilidade; RAG agêntico, MCP, memória; Estado durável e humano no loop; Enxames de agentes; Autoaperfeiçoamento, RSI
-- **Semana 3, Torne-se um AI FDE:** Arquiteto de soluções de IA; Segurança, guardrails, API gateways; Camada de contexto enterprise e integrações; Implantação em produção; Capstone
+- **Week 1, Become an AI Engineer:** Path to FDE; Frontier LLMs & Agents; Coding Agents & ADLC; Open-Source, Local, Token Cost; Harness Engineering
+- **Week 2, Become an AI Architect:** Agent Architecture, Evals, Observability; Agentic RAG, MCP, Memory; Durable State & Human in the Loop; Agent Swarms; Self-Improvement, RSI
+- **Week 3, Become an AI FDE:** AI Solutions Architect; Security, Guardrails, API Gateways; Enterprise Context Layer & Integrations; Production Deployment; Capstone
 
-Quando o aluno tiver dúvidas sobre o curso, o que um dia cobre ou para que serve, leia `guides/for_agents/AGENT_COURSE_GUIDE.md`, que indica qual guia da semana cobre cada dia. Quando o aluno quiser compartilhar o trabalho em um pull request ou puxar o código mais recente, leia `guides/for_agents/AGENT_GIT_GUIDE.md`. O `README.md` lista os labs, briefs e branches de cada dia, e `setup/INSTRUCTIONS.md` tem os passos de instalação.
+When the student has questions about the course, what a day covers or what it's for, read `guides/for_agents/AGENT_COURSE_GUIDE.md`, which says which week's guide covers each day. When the student wants to share their work in a pull request, or to pull the latest code, read `guides/for_agents/AGENT_GIT_GUIDE.md`. `README.md` lists each day's labs, briefs and branches, and `setup/INSTRUCTIONS.md` has the installation steps.
 
-### Os labs
+### The labs
 
-Os labs de cada dia são notebooks em `labs/`, nomeados pelo dia, como `labs/week2day3.ipynb`. Executam no VS Code ou Cursor no kernel `.venv` que `uv sync` cria, com as chaves do aluno em `.env`. Ajude o aluno a executá-los, entendê-los e corrigir problemas.
+Each day's labs are notebooks in `labs/`, named for the day, such as `labs/week2day3.ipynb`. They run in VS Code or Cursor on the `.venv` kernel that `uv sync` creates, with the student's keys in `.env`. Help the student run them, understand them and fix what goes wrong.
 
-Cerca de US$ 10 em gastos com API é típico no curso, e há alternativa gratuita para tudo: a maioria dos labs tem versão gratuita cujo nome termina em `free`, o produto usa o modelo em `MODEL_NAME` quando definido (como `openrouter/free`), OpenCode com OpenCode Zen é um agente de codificação gratuito e, na Semana 3, a rota gratuita usa Render no lugar da AWS.
+About $10 of API spend is typical for the course, and there's a free alternative to everything: most labs have a free version whose name ends in `free`, the product uses the model in `MODEL_NAME` when it's set (such as `openrouter/free`), OpenCode with OpenCode Zen is a free coding agent, and in Week 3 the free route uses Render in place of AWS.
 
-Os labs da Semana 3 criam recursos na AWS. Lembre o aluno de executar o teardown ao final de cada lab; `uv run monitor.py` mostra o gasto na AWS.
+Week 3's labs create resources on AWS. Remind the student to run the teardown at the end of each lab; `uv run monitor.py` shows their AWS spend.
 
-### As branches
+### The branches
 
-A `main` tem tudo até o início da build da Semana 1 Dia 3: setup, labs e briefs, guias, dados e documentos e esqueleto do produto. Cada dia de build também tem a build do Ed em duas branches: `week<N>day<N>-start`, a build dele até ali com o brief do dia em `docs/`, e `week<N>day<N>-end`, a build ao final do dia. A Semana 1 Dia 3 tem só `week1day3-end`.
+`main` has everything up to the start of the Week 1 Day 3 build: the setup, the labs and briefs, the guides, the data, and the product's documents and skeleton. Each build day also has Ed's build on two branches: `week<N>day<N>-start`, his build so far with the day's brief in `docs/`, and `week<N>day<N>-end`, his build at the end of the day. Week 1 Day 3 has only `week1day3-end`.
 
-O aluno pode mudar para a build do Ed em vez de construir, por exemplo com `git checkout week2day3-end`. O curso sempre usa `git checkout` para trocar de branch, nunca `git switch` — faça o mesmo. Ele deve commitar o próprio trabalho antes de trocar. Depois da troca, execute `uv sync` e `npm install`; `docs/STATUS.md` naquela branch diz como executar. O `.env` não está no git, então permanece como está.
+The student can always switch to Ed's build instead of building, for example with `git checkout week2day3-end`. The course always uses `git checkout` to change branches, never `git switch`, so do the same. They should commit their own work before they switch. After a switch, run `uv sync` and `npm install`; `docs/STATUS.md` on that branch says how to run it. `.env` isn't in git, so it stays as it is.
 
-Ao construir com o aluno, construa a partir dos documentos em `docs/`, não da build do Ed. Não olhe as branches dele antes de planejar nem enquanto o trabalho vai bem. Se travar, use a branch `-end` daquele dia como implementação de referência: veja como tratou a parte em que você travou e diga ao aluno que consultou. Você pode ler sem trocar de branch:
+When you're building with the student, build from the documents in `docs/`, not from Ed's build. Don't look at his branches before you plan or while the work is going well. If you get stuck, use the day's `-end` branch as a reference implementation: see how it handled the part you're stuck on, and tell the student you looked. You can read it without switching branches:
 
-- `git show origin/week2day3-end:docs/PLAN_DURABLE.md` para o plano que seguiu
-- `git diff --stat origin/week2day3-start origin/week2day3-end` para os arquivos que a build alterou
-- `git show origin/week2day3-end:<path>` para um arquivo
+- `git show origin/week2day3-end:docs/PLAN_DURABLE.md` for the plan it followed
+- `git diff --stat origin/week2day3-start origin/week2day3-end` for the files the build changed
+- `git show origin/week2day3-end:<path>` for one file
 
-Execute `git fetch` primeiro se uma branch estiver faltando. Se o `origin` do aluno for o fork dele, o repositório do Ed é `upstream` — leia `upstream/` no lugar de `origin/`. Quando o aluno pedir para comparar a build dele com a do Ed, faça o mesmo.
+Run `git fetch` first if a branch is missing. If the student's `origin` is their own fork, Ed's repo is `upstream`, so read `upstream/` for `origin/`. When the student asks you to compare their build with Ed's, do the same.
