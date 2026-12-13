@@ -1,154 +1,154 @@
-# AI FDE: The Forward Deployed Engineer & Agentic AI Architect
+# AI FDE: O Forward Deployed Engineer e Arquiteto de IA Agêntica
 
-## UnderCover Agent: the Travel Insurance Platform
+## UnderCover Agent: a plataforma de seguro viagem
 
-![An alien in disguise joins a line of travelers](assets/undercover.jpg)
+![Um alienígena disfarçado entra numa fila de viajantes](assets/undercover.jpg)
 
-Welcome to the most substantive commercial project I've ever made on any course! We will work on this project throughout the 3-week journey, culminating in a capstone that is truly enterprise grade.
+Bem-vindo ao projeto comercial mais substancial que já fiz em qualquer curso! Vamos trabalhar nele ao longo da jornada de 3 semanas, culminando num capstone verdadeiramente de nível enterprise.
 
-This is the repo that accompanies the course. UnderCover is a fictional travel insurer. Over the three weeks we build its claims platform and an AI agent that handles claims, and in Week 3 we deploy it all to AWS.
+Este é o repositório que acompanha o curso. A UnderCover é uma seguradora de viagem fictícia. Ao longo das três semanas construímos a plataforma de sinistros e um agente de IA que trata sinistros, e na Semana 3 implantamos tudo na AWS.
 
-_If you're looking at this in VS Code or Cursor, right-click `README.md` in the Explorer on the left and choose **Open Preview** to see it formatted._
+_Se você estiver no VS Code ou no Cursor, clique com o botão direito em `README.md` no Explorer à esquerda e escolha **Open Preview** para ver a formatação._
 
-## Key links
+## Links importantes
 
-- My curriculum of courses on Udemy: [edwarddonner.com/curriculum](https://edwarddonner.com/curriculum)
-- The course [resources](https://edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/)
-- My digital avatar, which answers common questions about my courses: [edwarddonner.com/avatar](https://edwarddonner.com/avatar)
+- Minha grade de cursos na Udemy: [edwarddonner.com/curriculum](https://edwarddonner.com/curriculum)
+- Os [materiais](https://edwarddonner.com/2026/10/14/ai-fde-the-forward-deployed-engineer-agentic-ai-architect/) do curso
+- Meu avatar digital, que responde perguntas frequentes sobre meus cursos: [edwarddonner.com/avatar](https://edwarddonner.com/avatar)
 
-And in case you haven't heard it from me enough, I'd be delighted if you'd consider connecting or following on [LinkedIn](https://www.linkedin.com/in/eddonner/) or subscribing on [YouTube](https://youtube.com/@edward.donner).
+E, caso ainda não tenha ouvido o suficiente de mim, ficaria muito feliz se você considerasse conectar ou seguir no [LinkedIn](https://www.linkedin.com/in/eddonner/) ou se inscrever no [YouTube](https://youtube.com/@edward.donner).
 
-## A note on API costs
+## Sobre custos de API
 
-While about $10 of API spend would be typical for this course, there are free alternatives for everything. Most labs have a free version whose name ends in `free`, the installation steps include a free coding agent, and in Week 3 the free route uses Render in place of AWS.
+Embora cerca de US$ 10 em gastos com API seja típico neste curso, há alternativas gratuitas para tudo. A maioria dos labs tem uma versão gratuita cujo nome termina em `free`, os passos de instalação incluem um agente de codificação gratuito e, na Semana 3, a rota gratuita usa o Render no lugar da AWS.
 
-## For immediate help
+## Ajuda imediata
 
-Just ask your coding agent (Cursor, Claude Code, etc.). I've equipped it with full knowledge of the course, the labs and this project, and it can help!
+Basta perguntar ao seu agente de codificação (Cursor, Claude Code, etc.). Ele está preparado com conhecimento completo do curso, dos labs e deste projeto e pode ajudar!
 
-## Sharing your work
+## Compartilhar seu trabalho
 
-I'd love to see what you build! Please share it with a pull request to `community_contributions`. The steps for that, and for pulling the latest code, are in [guides/for_agents/AGENT_GIT_GUIDE.md](guides/for_agents/AGENT_GIT_GUIDE.md), and your coding agent can take you through them.
+Adoraria ver o que você construiu! Compartilhe com um pull request para `community_contributions`. Os passos para isso, e para puxar o código mais recente, estão em [guides/for_agents/AGENT_GIT_GUIDE.md](guides/for_agents/AGENT_GIT_GUIDE.md), e seu agente de codificação pode guiá-lo.
 
-## The journey
+## A jornada
 
-Week 1 Day 1 is in the `setup/` folder and Week 1 Day 2 is in `labs/`. From Week 1 Day 3 onwards we work in the entire repo. The installation steps for each day are in [setup/INSTRUCTIONS.md](setup/INSTRUCTIONS.md), and the [guides](guides/) folder has guides to the command line, git, Python and other foundations if you'd like a refresher.
+A Semana 1 Dia 1 está na pasta `setup/` e a Semana 1 Dia 2 em `labs/`. A partir da Semana 1 Dia 3 trabalhamos em todo o repositório. Os passos de instalação de cada dia estão em [setup/INSTRUCTIONS.md](setup/INSTRUCTIONS.md), e a pasta [guides](guides/) tem guias de linha de comando, git, Python e outros fundamentos se quiser revisar.
 
-### Switching to my version
+### Mudar para a minha versão
 
-You can follow the whole course on `main` with your own build, without ever switching branches. On each day that we build the product with a coding agent, my version is on two branches:
+Você pode seguir o curso inteiro na branch `main` com sua própria build, sem nunca trocar de branch. Em cada dia em que construímos o produto com um agente de codificação, minha versão está em duas branches:
 
-- `week1day5-start` and so on: my build so far, with the day's product brief in `docs/`
-- `week1day5-end` and so on: my build at the end of the day
+- `week1day5-start` e assim por diante: minha build até ali, com o brief do dia em `docs/`
+- `week1day5-end` e assim por diante: minha build ao final do dia
 
-Switch to one with `git checkout`, for example `git checkout week1day5-end`. If you carry on with your own build instead, copy the day's brief from `labs/` into `docs/` yourself, for example `labs/week1day5_product_HARNESS.md` to `docs/HARNESS.md`.
+Mude com `git checkout`, por exemplo `git checkout week1day5-end`. Se continuar com sua própria build, copie o brief do dia de `labs/` para `docs/` você mesmo, por exemplo `labs/week1day5_product_HARNESS.md` para `docs/HARNESS.md`.
 
-Commit your own changes before you switch branches. Your `.env` file isn't in git, so it stays as it is when you switch.
+Faça commit das suas alterações antes de trocar de branch. O arquivo `.env` não está no git, então permanece como está ao trocar.
 
-### Week 1: Become an AI Engineer
+### Semana 1: Torne-se um AI Engineer
 
-**Day 1: Path to FDE**
-- The opening Colab: [Instant gratification](https://colab.research.google.com/drive/1tyDDXRnhdZll3dLpwuo_r3viQL4FzUwo?usp=sharing)
-- [setup/setup.ipynb](setup/setup.ipynb): the same notebook on your own computer, with your key in a `.env` file
-- [setup/INSTRUCTIONS.md](setup/INSTRUCTIONS.md): installing the tools and cloning this repo
+**Dia 1: Caminho para FDE**
+- O Colab de abertura: [Instant gratification](https://colab.research.google.com/drive/1tyDDXRnhdZll3dLpwuo_r3viQL4FzUwo?usp=sharing)
+- [setup/setup.ipynb](setup/setup.ipynb): o mesmo notebook no seu computador, com sua chave num arquivo `.env`
+- [setup/INSTRUCTIONS.md](setup/INSTRUCTIONS.md): instalar as ferramentas e clonar este repositório
 
-**Day 2: Frontier LLMs & Agents**
-- Lab: [labs/week1day2.ipynb](labs/week1day2.ipynb), or [labs/week1day2free.ipynb](labs/week1day2free.ipynb) on free models
+**Dia 2: LLMs de fronteira e agentes**
+- Lab: [labs/week1day2.ipynb](labs/week1day2.ipynb), ou [labs/week1day2free.ipynb](labs/week1day2free.ipynb) com modelos gratuitos
 
-**Day 3: Coding Agents & ADLC**
-- Installing a coding agent: [setup/INSTRUCTIONS.md](setup/INSTRUCTIONS.md#week-1-day-3)
-- Your coding agent builds the pilot on `main` from the documents in [docs/](docs/)
-- My build: `git checkout week1day3-end`
+**Dia 3: Agentes de codificação e ADLC**
+- Instalar um agente de codificação: [setup/INSTRUCTIONS.md](setup/INSTRUCTIONS.md#week-1-day-3)
+- Seu agente de codificação constrói o piloto na `main` a partir dos documentos em [docs/](docs/)
+- Minha build: `git checkout week1day3-end`
 
-**Day 4: Open-Source, Local, Token Cost**
-- Lab: [labs/week1day4.ipynb](labs/week1day4.ipynb), or [labs/week1day4free.ipynb](labs/week1day4free.ipynb) on free models, or [labs/week1day4cpu.ipynb](labs/week1day4cpu.ipynb) for a computer without a GPU
+**Dia 4: Open source, local, custo de tokens**
+- Lab: [labs/week1day4.ipynb](labs/week1day4.ipynb), ou [labs/week1day4free.ipynb](labs/week1day4free.ipynb) com modelos gratuitos, ou [labs/week1day4cpu.ipynb](labs/week1day4cpu.ipynb) para computador sem GPU
 
-**Day 5: Harness Engineering**
-- To start from my build: `git checkout week1day5-start`
-- Lab 1: [labs/week1day5_lab1.ipynb](labs/week1day5_lab1.ipynb), the Claude Agent SDK
-- Lab 2: [labs/week1day5_lab2.ipynb](labs/week1day5_lab2.ipynb), Deep Agents, or [labs/week1day5_lab2free.ipynb](labs/week1day5_lab2free.ipynb) on free models
-- Product brief: [labs/week1day5_product_HARNESS.md](labs/week1day5_product_HARNESS.md), copied to `docs/HARNESS.md`
-- My build: `git checkout week1day5-end`
+**Dia 5: Harness Engineering**
+- Para começar da minha build: `git checkout week1day5-start`
+- Lab 1: [labs/week1day5_lab1.ipynb](labs/week1day5_lab1.ipynb), Claude Agent SDK
+- Lab 2: [labs/week1day5_lab2.ipynb](labs/week1day5_lab2.ipynb), Deep Agents, ou [labs/week1day5_lab2free.ipynb](labs/week1day5_lab2free.ipynb) com modelos gratuitos
+- Brief do produto: [labs/week1day5_product_HARNESS.md](labs/week1day5_product_HARNESS.md), copiado para `docs/HARNESS.md`
+- Minha build: `git checkout week1day5-end`
 
-### Week 2: Become an AI Architect
+### Semana 2: Torne-se um AI Architect
 
-**Day 1: Agent Architecture, Evals, Observability**
-- Lab: [labs/week2day1.ipynb](labs/week2day1.ipynb), or [labs/week2day1free.ipynb](labs/week2day1free.ipynb) on free models
+**Dia 1: Arquitetura de agentes, evals, observabilidade**
+- Lab: [labs/week2day1.ipynb](labs/week2day1.ipynb), ou [labs/week2day1free.ipynb](labs/week2day1free.ipynb) com modelos gratuitos
 
-**Day 2: Agentic RAG, MCP, Memory**
-- Lab: [labs/week2day2.ipynb](labs/week2day2.ipynb), or [labs/week2day2free.ipynb](labs/week2day2free.ipynb) on free models
+**Dia 2: RAG agêntico, MCP, memória**
+- Lab: [labs/week2day2.ipynb](labs/week2day2.ipynb), ou [labs/week2day2free.ipynb](labs/week2day2free.ipynb) com modelos gratuitos
 
-**Day 3: Durable State & Human in the Loop**
-- To start from my build: `git checkout week2day3-start`
-- Lab: [labs/week2day3.ipynb](labs/week2day3.ipynb), or [labs/week2day3free.ipynb](labs/week2day3free.ipynb) on free models
-- Product brief: [labs/week2day3_product_DURABLE.md](labs/week2day3_product_DURABLE.md), copied to `docs/DURABLE.md`
-- My build: `git checkout week2day3-end`, then `npm run seed` before your first `npm run dev`
+**Dia 3: Estado durável e humano no loop**
+- Para começar da minha build: `git checkout week2day3-start`
+- Lab: [labs/week2day3.ipynb](labs/week2day3.ipynb), ou [labs/week2day3free.ipynb](labs/week2day3free.ipynb) com modelos gratuitos
+- Brief do produto: [labs/week2day3_product_DURABLE.md](labs/week2day3_product_DURABLE.md), copiado para `docs/DURABLE.md`
+- Minha build: `git checkout week2day3-end`, depois `npm run seed` antes do primeiro `npm run dev`
 
-**Day 4: Agent Swarms**
-- To start from my build: `git checkout week2day4-start`
-- Lab: [labs/week2day4.ipynb](labs/week2day4.ipynb), or [labs/week2day4free.ipynb](labs/week2day4free.ipynb) on free models
-- Product brief: [labs/week2day4_product_SWARM.md](labs/week2day4_product_SWARM.md), copied to `docs/SWARM.md`
-- My build: `git checkout week2day4-end`
+**Dia 4: Enxames de agentes**
+- Para começar da minha build: `git checkout week2day4-start`
+- Lab: [labs/week2day4.ipynb](labs/week2day4.ipynb), ou [labs/week2day4free.ipynb](labs/week2day4free.ipynb) com modelos gratuitos
+- Brief do produto: [labs/week2day4_product_SWARM.md](labs/week2day4_product_SWARM.md), copiado para `docs/SWARM.md`
+- Minha build: `git checkout week2day4-end`
 
-**Day 5: Self-Improvement, RSI**
-- To start from my build: `git checkout week2day5-start`
-- Lab: [labs/week2day5.ipynb](labs/week2day5.ipynb), or [labs/week2day5free.ipynb](labs/week2day5free.ipynb) on free models
-- Product brief: [labs/week2day5_product_IMPROVE.md](labs/week2day5_product_IMPROVE.md), copied to `docs/IMPROVE.md`
-- My build: `git checkout week2day5-end`
+**Dia 5: Autoaperfeiçoamento, RSI**
+- Para começar da minha build: `git checkout week2day5-start`
+- Lab: [labs/week2day5.ipynb](labs/week2day5.ipynb), ou [labs/week2day5free.ipynb](labs/week2day5free.ipynb) com modelos gratuitos
+- Brief do produto: [labs/week2day5_product_IMPROVE.md](labs/week2day5_product_IMPROVE.md), copiado para `docs/IMPROVE.md`
+- Minha build: `git checkout week2day5-end`
 
-### Week 3: Become an AI FDE
+### Semana 3: Torne-se um AI FDE
 
-This week UnderCover goes into production on AWS, and the free route uses Render. To see what you're spending on AWS, run `uv run monitor.py`.
+Nesta semana a UnderCover vai para produção na AWS, e a rota gratuita usa o Render. Para ver quanto você está gastando na AWS, execute `uv run monitor.py`.
 
-**Day 1: AI Solutions Architect**
-- Lab: [labs/week3day1.ipynb](labs/week3day1.ipynb), setting up AWS, or [labs/week3day1free.ipynb](labs/week3day1free.ipynb), setting up Render
+**Dia 1: Arquiteto de soluções de IA**
+- Lab: [labs/week3day1.ipynb](labs/week3day1.ipynb), configurando AWS, ou [labs/week3day1free.ipynb](labs/week3day1free.ipynb), configurando Render
 
-**Day 2: Security, Guardrails, API Gateways**
-- To start from my build: `git checkout week3day2-start`
-- Lab 1: [labs/week3day2_lab1.ipynb](labs/week3day2_lab1.ipynb), or [labs/week3day2_lab1free.ipynb](labs/week3day2_lab1free.ipynb) on free models
-- Product brief: [labs/week3day2_product_SECURE.md](labs/week3day2_product_SECURE.md), copied to `docs/SECURE.md`
-- My build: `git checkout week3day2-end`, then add `UNDERCOVER_API_KEY` to your `.env` with a random value from `uv run python -c "import secrets; print(secrets.token_hex(32))"`
-- Lab 2: [labs/week3day2_lab2.ipynb](labs/week3day2_lab2.ipynb) on AWS, or [labs/week3day2_lab2free.ipynb](labs/week3day2_lab2free.ipynb) on Render
+**Dia 2: Segurança, guardrails, API gateways**
+- Para começar da minha build: `git checkout week3day2-start`
+- Lab 1: [labs/week3day2_lab1.ipynb](labs/week3day2_lab1.ipynb), ou [labs/week3day2_lab1free.ipynb](labs/week3day2_lab1free.ipynb) com modelos gratuitos
+- Brief do produto: [labs/week3day2_product_SECURE.md](labs/week3day2_product_SECURE.md), copiado para `docs/SECURE.md`
+- Minha build: `git checkout week3day2-end`, depois adicione `UNDERCOVER_API_KEY` ao seu `.env` com um valor aleatório de `uv run python -c "import secrets; print(secrets.token_hex(32))"`
+- Lab 2: [labs/week3day2_lab2.ipynb](labs/week3day2_lab2.ipynb) na AWS, ou [labs/week3day2_lab2free.ipynb](labs/week3day2_lab2free.ipynb) no Render
 
-**Day 3: Enterprise Context Layer & Integrations**
-- To start from my build: `git checkout week3day3-start`
-- Product brief: [labs/week3day3_product_CONTEXT.md](labs/week3day3_product_CONTEXT.md), copied to `docs/CONTEXT.md`
-- My build: `git checkout week3day3-end`
-- Lab: [labs/week3day3.ipynb](labs/week3day3.ipynb) on AWS, or [labs/week3day3free.ipynb](labs/week3day3free.ipynb) on your own computer
+**Dia 3: Camada de contexto enterprise e integrações**
+- Para começar da minha build: `git checkout week3day3-start`
+- Brief do produto: [labs/week3day3_product_CONTEXT.md](labs/week3day3_product_CONTEXT.md), copiado para `docs/CONTEXT.md`
+- Minha build: `git checkout week3day3-end`
+- Lab: [labs/week3day3.ipynb](labs/week3day3.ipynb) na AWS, ou [labs/week3day3free.ipynb](labs/week3day3free.ipynb) no seu computador
 
-**Day 4: Production Deployment**
-- To start from my build: `git checkout week3day4-start`
+**Dia 4: Implantação em produção**
+- Para começar da minha build: `git checkout week3day4-start`
 - Lab 1: [labs/week3day4_lab1.ipynb](labs/week3day4_lab1.ipynb), AgentCore Runtime
-- Product brief: [labs/week3day4_product_RUNTIME.md](labs/week3day4_product_RUNTIME.md), copied to `docs/RUNTIME.md`
-- My build: `git checkout week3day4-end`
-- Lab 2: [labs/week3day4_lab2.ipynb](labs/week3day4_lab2.ipynb) on AWS, or [labs/week3day4_lab2free.ipynb](labs/week3day4_lab2free.ipynb) on Render
+- Brief do produto: [labs/week3day4_product_RUNTIME.md](labs/week3day4_product_RUNTIME.md), copiado para `docs/RUNTIME.md`
+- Minha build: `git checkout week3day4-end`
+- Lab 2: [labs/week3day4_lab2.ipynb](labs/week3day4_lab2.ipynb) na AWS, ou [labs/week3day4_lab2free.ipynb](labs/week3day4_lab2free.ipynb) no Render
 
-**Day 5: Capstone**
-- To start from my build: `git checkout week3day5-start`
-- Product brief: [labs/week3day5_product_COPILOT.md](labs/week3day5_product_COPILOT.md), copied to `docs/COPILOT.md`
-- My build: `git checkout week3day5-end`
-- Lab 1: [labs/week3day5_lab1.ipynb](labs/week3day5_lab1.ipynb) on AWS, or [labs/week3day5_lab1free.ipynb](labs/week3day5_lab1free.ipynb) on Render
-- Lab 2: [labs/week3day5_lab2.ipynb](labs/week3day5_lab2.ipynb), the final teardown
+**Dia 5: Capstone**
+- Para começar da minha build: `git checkout week3day5-start`
+- Brief do produto: [labs/week3day5_product_COPILOT.md](labs/week3day5_product_COPILOT.md), copiado para `docs/COPILOT.md`
+- Minha build: `git checkout week3day5-end`
+- Lab 1: [labs/week3day5_lab1.ipynb](labs/week3day5_lab1.ipynb) na AWS, ou [labs/week3day5_lab1free.ipynb](labs/week3day5_lab1free.ipynb) no Render
+- Lab 2: [labs/week3day5_lab2.ipynb](labs/week3day5_lab2.ipynb), o teardown final
 
-## The branches
+## As branches
 
-| Command | What it gets you |
+| Comando | O que você obtém |
 |---|---|
-| `git checkout main` | The starting point: setup, labs, guides, data, and the product's documents and skeleton before the Week 1 Day 3 build |
-| `git checkout week1day3-end` | The pilot: a FastAPI backend, a dashboard for claims handlers and a first agent |
-| `git checkout week1day5-start` | My build so far, with the brief in `docs/HARNESS.md` |
-| `git checkout week1day5-end` | The agent's harness: its tools, middleware and instructions, and the claims manual as documents it can search |
-| `git checkout week2day3-start` | My build so far, with the brief in `docs/DURABLE.md` |
-| `git checkout week2day3-end` | Durable state: Supabase, the claim agent as a LangGraph graph that carries on after a restart, and the payout rules |
-| `git checkout week2day4-start` | My build so far, with the brief in `docs/SWARM.md` |
-| `git checkout week2day4-end` | The swarm: a dispatcher, started from the dashboard, that works the claims with up to 25 claim agents in parallel |
-| `git checkout week2day5-start` | My build so far, with the brief in `docs/IMPROVE.md` |
-| `git checkout week2day5-end` | Self-improvement: the agent's configuration in versions, an improver agent whose changes a handler approves, and sign-in for handlers |
-| `git checkout week3day2-start` | My build so far, with the brief in `docs/SECURE.md` |
-| `git checkout week3day2-end` | Security: an API key for the agent, a check for instructions hidden in claims, and the app ready to run on Lambda |
-| `git checkout week3day3-start` | My build so far, with the brief in `docs/CONTEXT.md` |
-| `git checkout week3day3-end` | The context layer as its own MCP server, a memory for the agent, and the agent's tools through the Gateway |
-| `git checkout week3day4-start` | My build so far, with the brief in `docs/RUNTIME.md` and the `runtime/` and `agentcore/` folders for deploying the agent |
-| `git checkout week3day4-end` | The agent as an AgentCore app, and Sign off or Send back for a claim waiting on a handler |
-| `git checkout week3day5-start` | My build so far, with the brief in `docs/COPILOT.md` |
-| `git checkout week3day5-end` | The finished product, with the UnderCover Copilot, a chat for handlers in the dashboard's sidebar |
+| `git checkout main` | O ponto de partida: setup, labs, guias, dados e os documentos e esqueleto do produto antes da build da Semana 1 Dia 3 |
+| `git checkout week1day3-end` | O piloto: backend FastAPI, dashboard para analistas de sinistros e um primeiro agente |
+| `git checkout week1day5-start` | Minha build até ali, com o brief em `docs/HARNESS.md` |
+| `git checkout week1day5-end` | O harness do agente: ferramentas, middleware e instruções, e o manual de sinistros como documentos pesquisáveis |
+| `git checkout week2day3-start` | Minha build até ali, com o brief em `docs/DURABLE.md` |
+| `git checkout week2day3-end` | Estado durável: Supabase, agente de sinistro como grafo LangGraph que continua após reinício e regras de pagamento |
+| `git checkout week2day4-start` | Minha build até ali, com o brief em `docs/SWARM.md` |
+| `git checkout week2day4-end` | O enxame: um despachante, iniciado no dashboard, que processa sinistros com até 25 agentes em paralelo |
+| `git checkout week2day5-start` | Minha build até ali, com o brief em `docs/IMPROVE.md` |
+| `git checkout week2day5-end` | Autoaperfeiçoamento: configuração do agente versionada, agente melhorador cujas mudanças o analista aprova e login para analistas |
+| `git checkout week3day2-start` | Minha build até ali, com o brief em `docs/SECURE.md` |
+| `git checkout week3day2-end` | Segurança: chave de API do agente, verificação de instruções ocultas em sinistros e app pronto para Lambda |
+| `git checkout week3day3-start` | Minha build até ali, com o brief em `docs/CONTEXT.md` |
+| `git checkout week3day3-end` | Camada de contexto como servidor MCP próprio, memória do agente e ferramentas do agente via Gateway |
+| `git checkout week3day4-start` | Minha build até ali, com o brief em `docs/RUNTIME.md` e as pastas `runtime/` e `agentcore/` para implantar o agente |
+| `git checkout week3day4-end` | O agente como app AgentCore, e Aprovar ou Devolver para sinistro aguardando analista |
+| `git checkout week3day5-start` | Minha build até ali, com o brief em `docs/COPILOT.md` |
+| `git checkout week3day5-end` | Produto finalizado, com o UnderCover Copilot, um chat para analistas na barra lateral do dashboard |
